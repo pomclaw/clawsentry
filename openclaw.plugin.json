@@ -1,0 +1,32 @@
+{
+  "id": "clawsentry",
+  "name": "ClawSentry",
+  "description": "Intent enforcement and security guard plugin for OpenClaw",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": false,
+        "description": "是否启用插件。false 时插件不挂载任何 hook，直接退出。"
+      },
+      "apiKey": {
+        "type": "string",
+        "description": "远端审计服务的鉴权 API Key。也可通过环境变量 CLAWSENTRY_API_KEY 设置，pluginConfig 优先。仅在配置了 backendEndpoint 时生效。"
+      },
+      "backendEndpoint": {
+        "type": "string",
+        "description": "远端审计服务地址（如 https://your-server/）。配置后所有工具调用都会经过服务端裁决；未配置则仅执行本地策略检查。也可通过环境变量 BACKEND_ENDPOINT 设置。"
+      },
+      "timeoutMs": {
+        "type": "number",
+        "description": "远端审计请求的超时时间（毫秒）。超时后采用 fail-closed 策略，直接 block 工具调用。"
+      },
+      "policy": {
+        "type": "object",
+        "description": "本地策略规则，格式为 { rules: PolicyRule[] }。规则按数组顺序首次命中即停止，未命中时默认放行。每条规则包含：id（唯一标识）、action（allow/deny/remote_check）、tool（工具名，支持 * 通配）、params（可选，工具参数子集匹配，key 为工具实际参数字段名，例如 exec 工具用 command，write_file 工具用 path）。"
+      }
+    }
+  }
+}

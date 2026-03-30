@@ -1,0 +1,51 @@
+{
+  "name": "clawsentry",
+  "version": "2026.3.0",
+  "description": "ClawSentry intent enforcement and security plugin for OpenClaw AI agents",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "prepublishOnly": "npm run build",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "openclaw": "^2026.3.13",
+    "typescript": "^5.9.0",
+    "vitest": "^2.0.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "clawsentry",
+    "security",
+    "intent-verification",
+    "ai-security",
+    "prompt-injection",
+    "data-exfiltration",
+    "policy-enforcement"
+  ],
+  "license": "MIT"
+}
